@@ -1,0 +1,49 @@
+# ── .NET / Visual Studio ──────────────────────────────────────────────
+bin/
+obj/
+.vs/
+*.suo
+*.user
+*.swp
+*.binlog
+artifacts/
+TestResults/
+*.pfx
+secrets.*.json
+
+# ── Node / Vite / testing ─────────────────────────────────────────────
+node_modules/
+dist/
+.vite/
+coverage/
+playwright-report/
+test-results/
+.npm/
+
+# ── Android / Gradle ──────────────────────────────────────────────────
+.gradle/
+build/
+.cxx/
+captures/
+externalNativeBuild/
+local.properties
+*.apk
+*.aab
+*.apk.idsig
+mobile/.idea/
+*.iml
+# keep the checked-in wrapper jar (do NOT ignore gradle/wrapper/*)
+
+# ── Env & secrets ─────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.jks
+*.keystore
+debug.keystore
+
+# ── OS / misc ─────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.log

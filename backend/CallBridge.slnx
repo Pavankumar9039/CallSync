@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CallBridge.Api/CallBridge.Api.csproj" />
+    <Project Path="src/CallBridge.Application/CallBridge.Application.csproj" />
+    <Project Path="src/CallBridge.Domain/CallBridge.Domain.csproj" />
+    <Project Path="src/CallBridge.Infrastructure/CallBridge.Infrastructure.csproj" />
+    <Project Path="src/CallBridge.Workers/CallBridge.Workers.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CallBridge.IntegrationTests/CallBridge.IntegrationTests.csproj" />
+    <Project Path="tests/CallBridge.UnitTests/CallBridge.UnitTests.csproj" />
+  </Folder>
+</Solution>
