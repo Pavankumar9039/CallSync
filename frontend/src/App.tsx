@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
+import { apiBase } from './shared/lib/api'
 
 function App() {
   const [status, setStatus] = useState<'checking' | 'up' | 'down'>('checking')
 
   useEffect(() => {
     let cancelled = false
-    fetch('/health/live')
+    fetch(`${apiBase}/health/live`)
       .then((res): 'up' | 'down' => (res.ok ? 'up' : 'down'))
       .then((next) => {
         if (!cancelled) setStatus(next)

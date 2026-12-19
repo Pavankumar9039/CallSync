@@ -1,0 +1,28 @@
+# Render blueprint: backend (Docker web service) + frontend (static site)
+# Secrets marked sync:false must be filled in the Render dashboard after connect.
+services:
+  - type: web
+    name: callbridge-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    healthCheckPath: /health/live
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: CORS__ALLOWEDORIGINS__0
+        sync: false
+      - key: ConnectionStrings__CallBridgeDB
+        sync: false
+
+  - type: web
+    name: callbridge-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    fallbackPath: /index.html
+    envVars:
+      - key: VITE_API_BASE_URL
+        sync: false
